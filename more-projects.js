@@ -22,8 +22,9 @@
 
   var BASE = 'https://shankar-saini.github.io/';
   var PROJECTS = [
-    { id: 'travel-time', name: 'Travel Time', emoji: '🧳', color: '#e8832a', tag: 'HTML · CSS',
-      desc: 'An India travel guide with destination cards, a packages table and a booking form.' },
+    { id: 'travel-time', name: 'Travel Time', emoji: '🧳', color: '#e8832a', tag: 'HTML · CSS · JS',
+      url: 'https://travelwithshankar.github.io/', repo: 'https://github.com/travelwithshankar/travelwithshankar.github.io',
+      desc: 'A personal India travel journal with destination cards, a map game and a travel-buddy contact form.' },
     { id: 'restaurant-website', name: "Khana's Restaurant", emoji: '🍛', color: '#c4571f', tag: 'HTML · CSS',
       desc: 'A vegetarian restaurant website with a menu, offers table and table reservation form.' },
     { id: 'login-page', name: 'Login Page', emoji: '🔐', color: '#5a3fd0', tag: 'HTML · CSS · JS',
@@ -55,6 +56,7 @@
   // which project am I on?
   var current = null;
   PROJECTS.forEach(function (p) { if (location.pathname.indexOf('/' + p.id) !== -1) current = p; });
+  if (location.hostname === 'travelwithshankar.github.io') current = PROJECTS[0];
   var accent = current ? current.color : '#5a3fd0';
   var others = PROJECTS.filter(function (p) { return p !== current; });
 
@@ -180,7 +182,7 @@
     var g = el('div', 'mp-grid');
     others.forEach(function (p) {
       var a = el('a', 'mp-card');
-      a.href = BASE + p.id + '/';
+      a.href = p.url || (BASE + p.id + '/');
       a.style.setProperty('--c', p.color);
       var b = el('b'); var e = el('span', null, p.emoji); e.setAttribute('aria-hidden', 'true');
       b.appendChild(e); b.appendChild(d.createTextNode(p.name));
@@ -196,7 +198,7 @@
     });
     if (current) {
       var g2 = el('a', null, 'Code of ' + current.name + ' on GitHub');
-      g2.href = 'https://github.com/shankar-saini/' + current.id; g2.target = '_blank'; g2.rel = 'noopener';
+      g2.href = current.repo || ('https://github.com/shankar-saini/' + current.id); g2.target = '_blank'; g2.rel = 'noopener';
       l.appendChild(g2);
     }
     body.appendChild(l);
